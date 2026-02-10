@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'dart:io';
 
 class ImageInput extends StatefulWidget {
   const ImageInput({super.key});
@@ -9,9 +11,39 @@ class ImageInput extends StatefulWidget {
 }
 
 class _ImageInputState extends State<ImageInput> {
-  void _takeImage() {}
+  File? _selectedImage;
+  void _takeImage() async {
+    final imagepicker = ImagePicker();
+    final pickedImage = await imagepicker.pickImage(
+      source: ImageSource.camera,
+      maxWidth: 600,
+    );
+    if (pickedImage == null) {
+      return;
+    }
+    setState(() {
+      _selectedImage = File(pickedImage.path);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    Widget content = TextButton.icon(
+      onPressed: _takeImage,
+      icon: const Icon(Icons.camera),
+      label: const Text("Take Picture"),
+    );
+    if (_selectedImage != null) {
+      content = GestureDetector(
+        onTap: _takeImage,
+        child: Image.file(
+          _selectedImage!,
+          fit: BoxFit.cover,
+          width: double.infinity,
+          height: double.infinity,
+        ),
+      );
+    }
     return Container(
       height: 250,
       decoration: BoxDecoration(
@@ -22,11 +54,7 @@ class _ImageInputState extends State<ImageInput> {
       ),
       width: double.infinity,
       alignment: Alignment.center,
-      child: TextButton.icon(
-        onPressed: _takeImage,
-        icon: const Icon(Icons.camera),
-        label: const Text("Take Picture"),
-      ),
+      child: content,
     );
   }
 }
