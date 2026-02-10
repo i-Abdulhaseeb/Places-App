@@ -1,4 +1,5 @@
 import 'package:favorite_place_app/providers/user_places.dart';
+import 'package:favorite_place_app/widgets/image_input.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -44,6 +45,9 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
               ),
               controller: _titleController,
             ),
+            SizedBox(height: 10),
+            //Image Input
+            ImageInput(),
             SizedBox(height: 16),
             ElevatedButton.icon(
               onPressed: _savePlace,
